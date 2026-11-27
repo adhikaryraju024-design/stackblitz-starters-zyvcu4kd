@@ -25,7 +25,6 @@
     <script type="text/babel">
       const { useState, useMemo } = React;
       const SUMMARY = { period: "27 OCT '26 - 26 NOV '26", holder: "Raju Adhikary", upiId: "raju6456@ptaxis", totalPaid: 90242.71, paidCount: 85, totalReceived: 37000, receivedCount: 4 };
-
       const TRANSACTIONS = [
         { id: "TXN-001", date: "23 Nov 2026", time: "2:00 PM", month: "November 2026", title: "Automatic payment of 699 setup for Story TV", party: "Story TV", type: "debit", amount: 1, upi: "storytvonline@ybl on Phone Pe", ref: "632760611390", note: "Collect request from PhonePe", tag: "Entertainment", acc: "Federal Bank - 87", page: 1 },
         { id: "TXN-002", date: "23 Nov 2026", time: "1:43 PM", month: "November 2026", title: "Paid to Indian Railways UTS", party: "Indian Railways UTS", type: "debit", amount: 9.7, upi: "bdpg2.iruts@sbi", ref: "618748465747", note: "Pay", tag: "Travel", acc: "Federal Bank - 87", page: 1 },
@@ -119,99 +118,318 @@
         { id: "TXN-090", date: "27 Oct 2026", time: "7:22 PM", month: "October 2026", title: "Received from Amit Roy", party: "Amit Roy", type: "credit", amount: 500, upi: "******9861@superyes", ref: "666691523679", note: "Paid via SuperMoney UPI", tag: "Money Received", acc: "Federal Bank - 87", page: 14 },
         { id: "TXN-091", date: "27 Oct 2026", time: "1:51 PM", month: "October 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 15, upi: "q967524073@ybl on Phone Pe", ref: "317802111508", tag: "Groceries", acc: "State Bank Of India - 04", page: 14 }
       ];
+      const fmt = (n) => n.toLocaleString("en-IN", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
-      const TRANSACTIONS = [
-        { id: "TXN-001", date: "23 Nov 2026", time: "2:00 PM", month: "November 2026", title: "Automatic payment of 699 setup for Story TV", party: "Story TV", type: "debit", amount: 1, upi: "storytvonline@ybl on Phone Pe", ref: "632760611390", note: "Collect request from PhonePe", tag: "Entertainment", acc: "Federal Bank - 87", page: 1 },
-        { id: "TXN-002", date: "23 Nov 2026", time: "1:43 PM", month: "November 2026", title: "Paid to Indian Railways UTS", party: "Indian Railways UTS", type: "debit", amount: 9.7, upi: "bdpg2.iruts@sbi", ref: "618748465747", note: "Pay", tag: "Travel", acc: "Federal Bank - 87", page: 1 },
-        { id: "TXN-003", date: "21 Nov 2026", time: "9:26 PM", month: "November 2026", title: "Money sent to Baishakhi Chakraborty", party: "Baishakhi Chakraborty", type: "debit", amount: 3000, upi: "******7974@ptaxis on paytm", ref: "632513800387", tag: "Money Transfer", acc: "State Bank Of India - 04", page: 2 },
-        { id: "TXN-004", date: "21 Nov 2026", time: "9:26 PM", month: "November 2026", title: "Transferred to Self, State Bank Of India 4504", party: "State Bank Of India - 4504", type: "self", amount: 50, upi: "raju6456@ptaxis on Paytm", ref: "632503807133", note: "Excluded from total paid/received.", tag: "Self Transfer", acc: "Federal Bank - 87", page: 2 },
-        { id: "TXN-005", date: "19 Nov 2026", time: "3:21 PM", month: "November 2026", title: "Money sent to Abhishek Saha", party: "Abhishek Saha", type: "debit", amount: 250, upi: "******5941@ybl on Phone Pe", ref: "220885711226", tag: "Money Transfer", acc: "Federal Bank - 87", page: 2 },
-        { id: "TXN-006", date: "18 Nov 2026", time: "2:47 PM", month: "November 2026", title: "Automatic payment of 399 setup for Apple Media Services", party: "Apple Media Services", type: "debit", amount: 399, upi: "appleservices.bdsi@hdfcbank", ref: "104501516721", note: "Execution test", tag: "Services", acc: "Federal Bank - 87", page: 2 },
-        { id: "TXN-007", date: "18 Nov 2026", time: "12:16 AM", month: "November 2026", title: "Received from Baishakhi Chakraborty", party: "Baishakhi Chakraborty", type: "credit", amount: 500, upi: "******7974@ptaxis on paytm", ref: "632218872922", tag: "Money Received", acc: "Federal Bank - 87", page: 2 },
-        { id: "TXN-008", date: "16 Nov 2026", time: "11:17 AM", month: "November 2026", title: "Recharge of Jio Mobile 8100696456", party: "Jio Mobile 8100696456", type: "debit", amount: 349, upi: "paybil3066@ptybl on Paytm", ref: "220641870594", orderId: "27936799804", tag: "Bill Payments", acc: "Federal Bank - 87", page: 2 },
-        { id: "TXN-009", date: "15 Nov 2026", time: "9:39 PM", month: "November 2026", title: "Automatic payment for Apple Media Services", party: "Apple Media Services", type: "debit", amount: 75, upi: "appleservices.bdsi@hdfcbank", ref: "104485074533", note: "Execution test", tag: "Services", acc: "Federal Bank - 87", page: 3 },
-        { id: "TXN-010", date: "15 Nov 2026", time: "8:45 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 166, upi: "q967524073@ybl on Phone Pe", ref: "631926183073", tag: "Groceries", acc: "Federal Bank - 87", page: 3 },
-        { id: "TXN-011", date: "15 Nov 2026", time: "8:44 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 405, upi: "q967524073@ybl on Phone Pe", ref: "220615162087", tag: "Groceries", acc: "Federal Bank - 87", page: 3 },
-        { id: "TXN-012", date: "15 Nov 2026", time: "4:07 PM", month: "November 2026", title: "Gold Coin Redemption", party: "Gold Coin Redemption", type: "debit", amount: 8.94, upi: "Not available in statement", ref: "15786066990", orderId: "27932622989", note: "Bank Ref No: 15786066990", tag: "Investment", acc: "Gold Coins", page: 3 },
-        { id: "TXN-013", date: "15 Nov 2026", time: "10:56 AM", month: "November 2026", title: "Paid to Manirul Moral", party: "Manirul Moral", type: "debit", amount: 450, upi: "paytmqr2810050501011q5r9tffunk7@paytm on paytm", ref: "319216979001", tag: "Groceries", acc: "Federal Bank - 87", page: 3 },
-        { id: "TXN-014", date: "15 Nov 2026", time: "10:20 AM", month: "November 2026", title: "Paid to VI", party: "VI", type: "debit", amount: 199, upi: "vi2.easebuzz@hdfcbank", ref: "631935329267", note: "Pay", tag: "Bill Payments", acc: "Federal Bank - 87", page: 3 },
-        { id: "TXN-015", date: "14 Nov 2026", time: "8:53 PM", month: "November 2026", title: "Paid to Payel Dutta Sarkar", party: "Payel Dutta Sarkar", type: "debit", amount: 90, upi: "boim-415710843604@boi", ref: "631844964405", note: "Merchant QR", tag: "Groceries", acc: "Federal Bank - 87", page: 3 },
-        { id: "TXN-016", date: "14 Nov 2026", time: "8:31 PM", month: "November 2026", title: "Paid to Mr SWAPAN SAHA", party: "Mr SWAPAN SAHA", type: "debit", amount: 335, upi: "gpay-11253618214@okbizaxis", ref: "319190927708", tag: "Food", acc: "Federal Bank - 87", page: 4 },
-        { id: "TXN-017", date: "14 Nov 2026", time: "8:17 PM", month: "November 2026", title: "Paid to Kamoler Fhuler Dokan", party: "Kamoler Fhuler Dokan", type: "debit", amount: 200, upi: "q786814173@ybl on Phone Pe", ref: "618188054035", tag: "Groceries", acc: "Federal Bank - 87", page: 4 },
-        { id: "TXN-018", date: "14 Nov 2026", time: "5:02 PM", month: "November 2026", title: "Two Wheeler Insurance", party: "Two Wheeler Insurance", type: "debit", amount: 202.7, upi: "insurance2paytm@hdfcbank", ref: "631854538963", orderId: "27927818218", tag: "Insurance", acc: "Federal Bank - 87", page: 4 },
-        { id: "TXN-019", date: "14 Nov 2026", time: "4:44 PM", month: "November 2026", title: "Paid to Arun Hotel", party: "Arun Hotel", type: "debit", amount: 110, upi: "q065326481@ybl on Phone Pe", ref: "631834529329", tag: "Food", acc: "Federal Bank - 87", page: 4 },
-        { id: "TXN-020", date: "14 Nov 2026", time: "3:19 PM", month: "November 2026", title: "Paid to Madhusudan Patra", party: "Madhusudan Patra", type: "debit", amount: 125, upi: "paytm.s2uxeiu@pty on Paytm", ref: "220506466851", tag: "Food", acc: "Federal Bank - 87", page: 4 },
-        { id: "TXN-021", date: "14 Nov 2026", time: "1:11 PM", month: "November 2026", title: "Recharge of Jio Mobile 7980140601", party: "Jio Mobile 7980140601", type: "debit", amount: 239, upi: "rechargespaytm@hdfcbank", ref: "618153597307", orderId: "27926939447", tag: "Bill Payments", acc: "Federal Bank - 87", page: 4 },
-        { id: "TXN-022", date: "14 Nov 2026", time: "12:39 PM", month: "November 2026", title: "Paid to ZOMATO", party: "ZOMATO", type: "debit", amount: 227.69, upi: "payzomato@hdfcbank", ref: "631864220944", tag: "Food", acc: "Federal Bank - 87", page: 4 },
-        { id: "TXN-023", date: "13 Nov 2026", time: "10:24 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 360, upi: "q967524073@ybl on Phone Pe", ref: "220468074703", tag: "Groceries", acc: "Federal Bank - 87", page: 5 },
-        { id: "TXN-024", date: "13 Nov 2026", time: "8:49 PM", month: "November 2026", title: "Paid to Rathtala Service Station", party: "Rathtala Service Station", type: "debit", amount: 360, upi: "paytm.d15011422@pty on Paytm", ref: "618123919195", tag: "Fuel", acc: "Federal Bank - 87", page: 5 },
-        { id: "TXN-025", date: "13 Nov 2026", time: "5:17 PM", month: "November 2026", title: "Recharge of Jio Mobile 9123858627", party: "Jio Mobile 9123858627", type: "debit", amount: 51, upi: "paybil3066@ptybl on Paytm", ref: "631763296194", orderId: "27922552531", tag: "Bill Payments", acc: "Federal Bank - 87", page: 5 },
-        { id: "TXN-026", date: "13 Nov 2026", time: "3:51 PM", month: "November 2026", title: "Automatic payment of 99 setup for Apple Media Services", party: "Apple Media Services", type: "debit", amount: 99, upi: "appleservices.bdsi@hdfcbank", ref: "104470227219", note: "Execution test", tag: "Services", acc: "Federal Bank - 87", page: 5 },
-        { id: "TXN-027", date: "13 Nov 2026", time: "10:46 AM", month: "November 2026", title: "Paid to Indian Railways", party: "Indian Railways", type: "debit", amount: 432.7, upi: "bdpg2.ir@sbi", ref: "319070293374", note: "Pay", tag: "Travel", acc: "Federal Bank - 87", page: 5 },
-        { id: "TXN-028", date: "13 Nov 2026", time: "10:42 AM", month: "November 2026", title: "Paid to Indian Railways", party: "Indian Railways", type: "debit", amount: 1274.5, upi: "bdpg2.ir@sbi", ref: "631752774333", note: "Pay", tag: "Travel", acc: "Federal Bank - 87", page: 5 },
-        { id: "TXN-029", date: "12 Nov 2026", time: "7:18 PM", month: "November 2026", title: "Money sent to Sailen Das", party: "Sailen Das", type: "debit", amount: 1300, upi: "7278284802-2@ybl on Phone Pe", ref: "220376614801", tag: "Money Transfer", acc: "Federal Bank - 87", page: 5 },
-        { id: "TXN-030", date: "12 Nov 2026", time: "12:42 PM", month: "November 2026", title: "Received from Baishakhi Chakraborty", party: "Baishakhi Chakraborty", type: "credit", amount: 6000, upi: "******7974@ptaxis on paytm", ref: "631641694802", tag: "Money Received", acc: "Federal Bank - 87", page: 6 },
-        { id: "TXN-031", date: "11 Nov 2026", time: "8:27 PM", month: "November 2026", title: "Paid to ZOMATO", party: "ZOMATO", type: "debit", amount: 174.14, upi: "payzomato@hdfcbank", ref: "631531030012", tag: "Food", acc: "Federal Bank - 87", page: 6 },
-        { id: "TXN-032", date: "11 Nov 2026", time: "8:11 PM", month: "November 2026", title: "Recharge of Jio Mobile 8100105161", party: "Jio Mobile 8100105161", type: "debit", amount: 51, upi: "paybil3066@ptybl on Paytm", ref: "220308109719", orderId: "27912269499", tag: "Bill Payments", acc: "Federal Bank - 87", page: 6 },
-        { id: "TXN-033", date: "11 Nov 2026", time: "7:59 PM", month: "November 2026", title: "Paid to Sudhirer Fuchka 2", party: "Sudhirer Fuchka 2", type: "debit", amount: 80, upi: "q770060936@ybl on Phone Pe", ref: "631501024193", tag: "Groceries", acc: "Federal Bank - 87", page: 6 },
-        { id: "TXN-034", date: "11 Nov 2026", time: "6:22 PM", month: "November 2026", title: "Paid to 13269 Apollo Pharmacy", party: "13269 Apollo Pharmacy", type: "debit", amount: 60, upi: "paytm-83501816@ptys on Paytm", ref: "631550805088", tag: "Medical", acc: "Federal Bank - 87", page: 6 },
-        { id: "TXN-035", date: "11 Nov 2026", time: "12:41 PM", month: "November 2026", title: "Paid to Blinkit", party: "Blinkit", type: "debit", amount: 720, upi: "paytm-blinkit@ptybl on Paytm", ref: "220269143153", note: "Blinkit Payment", tag: "Groceries", acc: "Federal Bank - 87", page: 6 },
-        { id: "TXN-036", date: "10 Nov 2026", time: "10:20 PM", month: "November 2026", title: "Paid to Rahul Singh", party: "Rahul Singh", type: "debit", amount: 20, upi: "paytm.s3u51by@pty on Paytm", ref: "318912507862", tag: "Food", acc: "Federal Bank - 87", page: 6 },
-        { id: "TXN-037", date: "10 Nov 2026", time: "10:13 PM", month: "November 2026", title: "Paid to Dakbanglow More FI Off Shop", party: "Dakbanglow More FI Off Shop", type: "debit", amount: 220, upi: "q551619172@ybl on Phone Pe", ref: "631419941103", tag: "Food", acc: "Federal Bank - 87", page: 7 },
-        { id: "TXN-038", date: "10 Nov 2026", time: "10:12 PM", month: "November 2026", title: "Paid to Dakbanglow More FI O", party: "Dakbanglow More FI O", type: "debit", amount: 160, upi: "q551619172@ybl on Phone Pe", ref: "318912141399", tag: "Food", acc: "Federal Bank - 87", page: 7 },
-        { id: "TXN-039", date: "10 Nov 2026", time: "9:13 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 20, upi: "q967524073@ybl on Phone Pe", ref: "318908472559", tag: "Groceries", acc: "Federal Bank - 87", page: 7 },
-        { id: "TXN-040", date: "10 Nov 2026", time: "1:56 PM", month: "November 2026", title: "Paid to Subrata Mistry", party: "Subrata Mistry", type: "debit", amount: 40, upi: "q818283723@ybl on PhonePe", ref: "617895533154", tag: "Miscellaneous", acc: "Federal Bank - 87", page: 7 },
-        { id: "TXN-041", date: "10 Nov 2026", time: "1:55 PM", month: "November 2026", title: "Paid to Sukla Sikder", party: "Sukla Sikder", type: "debit", amount: 80, upi: "q710155431@ybl on Phone Pe", ref: "220198938360", tag: "Miscellaneous", acc: "Federal Bank - 87", page: 7 },
-        { id: "TXN-042", date: "10 Nov 2026", time: "1:39 PM", month: "November 2026", title: "Paid to Samir Majumder", party: "Samir Majumder", type: "debit", amount: 100, upi: "gpay-12193000990@okbizaxis", ref: "318869586060", tag: "Fuel", acc: "Federal Bank - 87", page: 7 },
-        { id: "TXN-043", date: "10 Nov 2026", time: "3:30 AM", month: "November 2026", title: "Money sent to Sumitra Dey", party: "Sumitra Dey", type: "debit", amount: 15, upi: "******0066@axl on Phone Pe", ref: "318845454111", tag: "Money Transfer", acc: "Federal Bank - 87", page: 7 },
-        { id: "TXN-044", date: "10 Nov 2026", time: "2:43 AM", month: "November 2026", title: "Paid to Sarada Bhandar", party: "Sarada Bhandar", type: "debit", amount: 20, upi: "q283329777@ybl on Phone Pe", ref: "220170838114", tag: "Groceries", acc: "Federal Bank - 87", page: 8 },
-        { id: "TXN-045", date: "09 Nov 2026", time: "10:27 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 192, upi: "q967524073@ybl on Phone Pe", ref: "220166761357", tag: "Groceries", acc: "Federal Bank - 87", page: 8 },
-        { id: "TXN-046", date: "09 Nov 2026", time: "10:19 PM", month: "November 2026", title: "Paid to Gurudas Roy", party: "Gurudas Roy", type: "debit", amount: 30, upi: "q359396904@ybl on Phone Pe", ref: "220166377284", tag: "Groceries", acc: "Federal Bank - 87", page: 8 },
-        { id: "TXN-047", date: "09 Nov 2026", time: "12:54 AM", month: "November 2026", title: "Paid to Special tea and lover", party: "Special tea and lover", type: "debit", amount: 29, upi: "q419836990@ybl on PhonePe", ref: "617807783732", tag: "Food", acc: "Federal Bank - 87", page: 8 },
-        { id: "TXN-048", date: "08 Nov 2026", time: "11:29 PM", month: "November 2026", title: "Paid to Blinkit Rzp Hdfcbank", party: "Blinkit Rzp Hdfcbank", type: "debit", amount: 170, upi: "blinkit.rzp@hdfcbank", ref: "318775032300", note: "Pay via Razorpay", tag: "Groceries", acc: "Federal Bank - 87", page: 8 },
-        { id: "TXN-049", date: "08 Nov 2026", time: "8:53 PM", month: "November 2026", title: "Paid to Amit Kumar jha", party: "Amit Kumar jha", type: "debit", amount: 10, upi: "q652232592@ybl on Phone Pe", ref: "631267404136", tag: "Taxi", acc: "Federal Bank - 87", page: 8 },
-        { id: "TXN-050", date: "08 Nov 2026", time: "8:48 PM", month: "November 2026", title: "Paid to Sayan Kabiraj", party: "Sayan Kabiraj", type: "debit", amount: 60, upi: "bharatpe.9v0t0s0e7y245037@unitype", ref: "617800641846", note: "Pay to BharatPe Merchant", tag: "Food", acc: "Federal Bank - 87", page: 8 },
-        { id: "TXN-051", date: "08 Nov 2026", time: "8:38 PM", month: "November 2026", title: "Paid to Star Mall Relax Station", party: "Star Mall Relax Station", type: "debit", amount: 150, upi: "q250423361@ybl on Phone Pe", ref: "318767058524", tag: "Shopping", acc: "Federal Bank - 87", page: 9 },
-        { id: "TXN-052", date: "08 Nov 2026", time: "8:00 PM", month: "November 2026", title: "Paid to Rainbow Hopz", party: "Rainbow Hopz", type: "debit", amount: 380, upi: "q653692416@ybl on Phone Pe", ref: "318764170273", tag: "Miscellaneous", acc: "Federal Bank - 87", page: 9 },
-        { id: "TXN-053", date: "08 Nov 2026", time: "7:42 PM", month: "November 2026", title: "Paid to Soma Bahadur", party: "Soma Bahadur", type: "debit", amount: 290, upi: "gpay-11251563417@okbizaxis", ref: "318762714332", tag: "Groceries", acc: "Federal Bank - 87", page: 9 },
-        { id: "TXN-054", date: "08 Nov 2026", time: "1:43 PM", month: "November 2026", title: "Paid to DIY3D", party: "DIY3D", type: "debit", amount: 3980, upi: "diy3d883711.rzp@rxairtel", ref: "631276696996", note: "Pay Via Razorpay", tag: "Groceries", acc: "Federal Bank - 87", page: 9 },
-        { id: "TXN-055", date: "08 Nov 2026", time: "9:36 AM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 13, upi: "q967524073@ybl on Phone Pe", ref: "631276307882", tag: "Groceries", acc: "Federal Bank - 87", page: 9 },
-        { id: "TXN-056", date: "07 Nov 2026", time: "10:20 PM", month: "November 2026", title: "Paid to Arka Ray", party: "Arka Ray", type: "debit", amount: 145, upi: "q967524073@ybl on Phone Pe", ref: "318687367224", tag: "Groceries", acc: "Federal Bank - 87", page: 9 },
-        { id: "TXN-057", date: "07 Nov 2026", time: "10:09 PM", month: "November 2026", title: "Paid to Zomato Media Private Limited", party: "Zomato Media Private Limited", type: "debit", amount: 731, upi: "zomatolpaytm@hdfcbank", ref: "617722924748", note: "Zomato Payment", tag: "Food", acc: "Federal Bank - 87", page: 9 },
-        { id: "TXN-058", date: "07 Nov 2026", time: "9:39 PM", month: "November 2026", title: "Paid to Anup Chowdhury", party: "Anup Chowdhury", type: "debit", amount: 10, upi: "paytmqr68k5h0@ptys on Paytm", ref: "631135947793", tag: "Groceries", acc: "Federal Bank - 87", page: 10 },
-        { id: "TXN-059", date: "07 Nov 2026", time: "9:28 PM", month: "November 2026", title: "Paid to Anup Chowdhury", party: "Anup Chowdhury", type: "debit", amount: 70, upi: "paytmqr68k5h0@ptys on Paytm", ref: "631135930894", tag: "Groceries", acc: "Federal Bank - 87", page: 10 },
-        { id: "TXN-060", date: "07 Nov 2026", time: "2:09 PM", month: "November 2026", title: "Paid to Sudipta Das", party: "Sudipta Das", type: "debit", amount: 130, upi: "gpay-12210327551@okbizaxis", ref: "631115156308", tag: "Shopping", acc: "Federal Bank - 87", page: 10 },
-        { id: "TXN-061", date: "07 Nov 2026", time: "12:57 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 158, upi: "q967524073@ybl on Phone Pe", ref: "631175036305", tag: "Groceries", acc: "Federal Bank - 87", page: 10 },
-        { id: "TXN-062", date: "07 Nov 2026", time: "9:56 AM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 387, upi: "q967524073@ybl on Phone Pe", ref: "631164763338", tag: "Groceries", acc: "Federal Bank - 87", page: 10 },
-        { id: "TXN-063", date: "07 Nov 2026", time: "9:54 AM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 149, upi: "q967524073@ybl on Phone Pe", ref: "631124722205", tag: "Groceries", acc: "Federal Bank - 87", page: 10 },
-        { id: "TXN-064", date: "07 Nov 2026", time: "9:27 AM", month: "November 2026", title: "Paid to Rathtala Service Station", party: "Rathtala Service Station", type: "debit", amount: 576.54, upi: "paytm.d15011422@pty on Paytm", ref: "631124691988", tag: "Fuel", acc: "Federal Bank - 87", page: 10 },
-        { id: "TXN-065", date: "06 Nov 2026", time: "10:09 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 132, upi: "q967524073@ybl on Phone Pe", ref: "318599655901", tag: "Groceries", acc: "Federal Bank - 87", page: 11 },
-        { id: "TXN-066", date: "06 Nov 2026", time: "10:00 PM", month: "November 2026", title: "Money sent to Abir Ghosh", party: "Abir Ghosh", type: "debit", amount: 9500, upi: "abir.jeevanrekha@okaxis on Google Pay", ref: "631004450497", tag: "Money Transfer", acc: "Federal Bank - 87", page: 11 },
-        { id: "TXN-067", date: "06 Nov 2026", time: "4:58 PM", month: "November 2026", title: "Hdfc Atm", party: "Hdfc Atm", type: "debit", amount: 6500, upi: "hdfcatm@hdfcbank", ref: "318563540614", note: "S1ANWB94", tag: "Cash Withdrawals", acc: "Federal Bank - 87", page: 11 },
-        { id: "TXN-068", date: "06 Nov 2026", time: "4:57 PM", month: "November 2026", title: "Hdfc Atm", party: "Hdfc Atm", type: "debit", amount: 10000, upi: "hdfcatm@hdfcbank", ref: "318563437897", note: "S1ANWB94", tag: "Cash Withdrawals", acc: "Federal Bank - 87", page: 11 },
-        { id: "TXN-069", date: "06 Nov 2026", time: "4:56 PM", month: "November 2026", title: "Hdfc Atm", party: "Hdfc Atm", type: "debit", amount: 10000, upi: "hdfcatm@hdfcbank", ref: "617606423326", note: "S1ANWB94", tag: "Cash Withdrawals", acc: "Federal Bank - 87", page: 11 },
-        { id: "TXN-070", date: "06 Nov 2026", time: "4:40 PM", month: "November 2026", title: "Money sent to Debasmita Sen", party: "Debasmita Sen", type: "debit", amount: 1000, upi: "debasmitasen798-3@oksbi on Google Pay", ref: "631033755864", tag: "Money Transfer", acc: "Federal Bank - 87", page: 11 },
-        { id: "TXN-071", date: "06 Nov 2026", time: "4:40 PM", month: "November 2026", title: "Money sent to Tanima Chakraborty", party: "Tanima Chakraborty", type: "debit", amount: 1500, upi: "******8627@ptaxis on paytm", ref: "631003796939", tag: "Money Transfer", acc: "Federal Bank - 87", page: 11 },
-        { id: "TXN-072", date: "06 Nov 2026", time: "4:39 PM", month: "November 2026", title: "Received from Baishakhi Chakraborty", party: "Baishakhi Chakraborty", type: "credit", amount: 30000, upi: "******7974@ptaxis on paytm", ref: "631073781175", tag: "Money Received", acc: "Federal Bank - 87", page: 12 },
-        { id: "TXN-073", date: "06 Nov 2026", time: "3:09 PM", month: "November 2026", title: "Paid to Manappuram finance limited", party: "Manappuram finance limited", type: "debit", amount: 11, upi: "manappuram1.payu@hdfcbank", ref: "617597833818", note: "UPIIntent", tag: "Financial Services", acc: "State Bank Of India - 04", page: 12 },
-        { id: "TXN-074", date: "06 Nov 2026", time: "2:50 PM", month: "November 2026", title: "Money sent to Baishakhi Chakraborty", party: "Baishakhi Chakraborty", type: "debit", amount: 30000, upi: "******7974@ptaxis on paytm", ref: "318553109611", tag: "Money Transfer", acc: "Federal Bank - 87", page: 12 },
-        { id: "TXN-075", date: "06 Nov 2026", time: "2:48 PM", month: "November 2026", title: "Transferred to Self, Federal Bank - 9987", party: "Federal Bank - 9987", type: "self", amount: 40, upi: "raju6456@ptaxis on paytm", ref: "631033586862", note: "Excluded from total paid/received.", tag: "Self Transfer", acc: "State Bank Of India - 04", page: 12 },
-        { id: "TXN-076", date: "06 Nov 2026", time: "2:42 PM", month: "November 2026", title: "Paid to Achintya Das", party: "Achintya Das", type: "debit", amount: 80, upi: "q832389277@ybl on PhonePe", ref: "318552507692", tag: "Miscellaneous", acc: "Federal Bank - 87", page: 12 },
-        { id: "TXN-077", date: "05 Nov 2026", time: "6:02 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 23, upi: "q967524073@ybl on Phone Pe", ref: "617536470417", tag: "Groceries", acc: "State Bank Of India - 04", page: 12 },
-        { id: "TXN-078", date: "05 Nov 2026", time: "2:05 PM", month: "November 2026", title: "Money sent to Karan Singh", party: "Karan Singh", type: "debit", amount: 74, upi: "******2873@ybl on PhonePe", ref: "630912094179", tag: "Money Transfer", acc: "State Bank Of India - 04", page: 12 },
-        { id: "TXN-079", date: "05 Nov 2026", time: "8:12 AM", month: "November 2026", title: "Paid to Maa Durga Sweets", party: "Maa Durga Sweets", type: "debit", amount: 40, upi: "q110791378@ybl on Phone Pe", ref: "617497035437", tag: "Food", acc: "State Bank Of India - 04", page: 13 },
-        { id: "TXN-080", date: "04 Nov 2026", time: "8:36 PM", month: "November 2026", title: "Paid to Arka Ray", party: "Arka Ray", type: "debit", amount: 87, upi: "q967524073@ybl on Phone Pe", ref: "219733976962", tag: "Groceries", acc: "State Bank Of India - 04", page: 13 },
-        { id: "TXN-081", date: "03 Nov 2026", time: "10:04 AM", month: "November 2026", title: "Money sent to Samir Das", party: "Samir Das", type: "debit", amount: 50, upi: "dassamir093-1@okhdfcbank on Google Pay", ref: "617362819159", tag: "Money Transfer", acc: "State Bank Of India - 04", page: 13 },
-        { id: "TXN-082", date: "02 Nov 2026", time: "8:06 AM", month: "November 2026", title: "Paid to Maa Durga Sweets", party: "Maa Durga Sweets", type: "debit", amount: 48, upi: "q110791378@ybl on Phone Pe", ref: "630647584886", tag: "Food", acc: "State Bank Of India - 04", page: 13 },
-        { id: "TXN-083", date: "01 Nov 2026", time: "7:16 PM", month: "November 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 91, upi: "q967524073@ybl on Phone Pe", ref: "630507148866", tag: "Groceries", acc: "State Bank Of India - 04", page: 13 },
-        { id: "TXN-084", date: "01 Nov 2026", time: "11:49 AM", month: "November 2026", title: "Paid to Apple Services", party: "Apple Services", type: "debit", amount: 99, upi: "billdeskpg.appleservices@hdfcbank", ref: "104357453963", note: "APPLAMP", tag: "Services", acc: "Federal Bank - 87", page: 13 },
-        { id: "TXN-085", date: "31 Oct 2026", time: "6:27 PM", month: "October 2026", title: "Paid to Sayan Biswas", party: "Sayan Biswas", type: "debit", amount: 20, upi: "q180698094@ybl on Phone Pe", ref: "630465620556", tag: "Groceries", acc: "Federal Bank - 87", page: 13 },
-        { id: "TXN-086", date: "31 Oct 2026", time: "11:07 AM", month: "October 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 23, upi: "q967524073@ybl on Phone Pe", ref: "318075004003", tag: "Groceries", acc: "State Bank Of India - 04", page: 14 },
-        { id: "TXN-087", date: "30 Oct 2026", time: "1:06 PM", month: "October 2026", title: "Paid to Amantran Dhaba", party: "Amantran Dhaba", type: "debit", amount: 550, upi: "0796626a0294342.bqr@kotak", ref: "617094835151", tag: "Food", acc: "State Bank Of India - 04", page: 14 },
-        { id: "TXN-088", date: "28 Oct 2026", time: "5:45 PM", month: "October 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 19, upi: "q967524073@ybl on Phone Pe", ref: "616981701211", tag: "Groceries", acc: "Federal Bank - 87", page: 14 },
-        { id: "TXN-089", date: "27 Oct 2026", time: "7:22 PM", month: "October 2026", title: "Recharge of Jio Mobile 8481826922", party: "Jio Mobile 8481826922", type: "debit", amount: 240.8, upi: "paybil3066@ptybl on Paytm", ref: "219093453532", orderId: "27829716803", tag: "Bill Payments", acc: "Federal Bank - 87", page: 14 },
-        { id: "TXN-090", date: "27 Oct 2026", time: "7:22 PM", month: "October 2026", title: "Received from Amit Roy", party: "Amit Roy", type: "credit", amount: 500, upi: "******9861@superyes", ref: "666691523679", note: "Paid via SuperMoney UPI", tag: "Money Received", acc: "Federal Bank - 87", page: 14 },
-        { id: "TXN-091", date: "27 Oct 2026", time: "1:51 PM", month: "October 2026", title: "Paid to Ray Grocery Shop", party: "Ray Grocery Shop", type: "debit", amount: 15, upi: "q967524073@ybl on Phone Pe", ref: "317802111508", tag: "Groceries", acc: "State Bank Of India - 04", page: 14 }
-      ];
+      function App() {
+        const [screen, setScreen] = useState("home");
+        const [drawerOpen, setDrawerOpen] = useState(false);
+        const [selectedTxn, setSelectedTxn] = useState(null);
+        const [query, setQuery] = useState("");
+        const [typeFilter, setTypeFilter] = useState("all");
+        const [accFilter, setAccFilter] = useState("All");
+        const [tagFilter, setTagFilter] = useState("All");
+        const [showFilterBox, setShowFilterBox] = useState(false);
+        const [demoInfo, setDemoInfo] = useState(null);
+        const [toast, setToast] = useState(null);
+        const [balCheck, setBalCheck] = useState({});
 
+        const notify = (msg) => { setToast(msg); setTimeout(() => setToast(null), 2200); };
+        const copyStr = (text, label) => { navigator.clipboard?.writeText(text); notify(label + " copied: " + text); };
+        const tags = useMemo(() => ["All", ...new Set(TRANSACTIONS.map((t) => t.tag))], []);
 
+        const filtered = useMemo(() => {
+          const q = query.trim().toLowerCase();
+          return TRANSACTIONS.filter((t) => {
+            if (typeFilter !== "all" && t.type !== typeFilter) return false;
+            if (accFilter !== "All" && t.acc !== accFilter) return false;
+            if (tagFilter !== "All" && t.tag !== tagFilter) return false;
+            if (!q) return true;
+            return [t.title, t.upi, t.ref, t.orderId || "", String(t.amount), t.date, t.tag, t.acc, t.note || ""].join(" ").toLowerCase().includes(q);
+          });
+        }, [query, typeFilter, accFilter, tagFilter]);
+
+        const grouped = useMemo(() => {
+          const map = {};
+          filtered.forEach((t) => {
+            if (!map[t.month]) map[t.month] = { month: t.month, items: [], spent: 0 };
+            map[t.month].items.push(t);
+            if (t.type === "debit") map[t.month].spent += t.amount;
+          });
+          return Object.values(map);
+        }, [filtered]);
+
+        const exportCSV = () => {
+          const rows = [
+            ["Date", "Time", "Title", "Type", "Amount", "Account", "UPI ID", "UPI Ref", "Order ID", "Tag"].join(","),
+            ...filtered.map((t) => [t.date, t.time, `"${t.title}"`, t.type, t.amount, `"${t.acc}"`, `"${t.upi}"`, t.ref, t.orderId || "N/A", t.tag].join(","))
+          ].join("\n");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([rows], { type: "text/csv" }));
+          a.download = "MyWallet-Statement.csv";
+          a.click();
+          notify("CSV exported (" + filtered.length + " records)");
+        };
+
+        return (
+          <div className="min-h-screen bg-[#E9ECF2] flex justify-center">
+            <div className="w-full max-w-[430px] min-h-screen bg-[#F3F4F7] relative shadow-xl overflow-x-hidden">
+              {screen === "home" && (
+                <div className="pb-28">
+                  <header className="safe-top px-4 pb-3 sticky top-0 z-20 bg-[#F3F4F7]">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <button onClick={() => setDrawerOpen(true)} className="w-10 h-10 rounded-full bg-[#092E73] text-white font-bold text-xs overflow-hidden border-2 border-white shadow">
+                          <img src="./profile-tiger.jpg" alt="RA" className="w-full h-full object-cover" onError={(e) => e.target.style.display = "none"} />
+                        </button>
+                        <div>
+                          <div className="font-extrabold text-[17px] text-[#092E73]">My<span className="text-[#00B8E8]">Wallet</span></div>
+                          <p className="text-[11px] text-[#777E87]">27 Oct – 26 Nov 2026 • Statement Viewer</p>
+                        </div>
+                      </div>
+                      <button onClick={() => setDemoInfo({ title: "Statement Summary", desc: "85 payments made (₹90,242.71) & 4 payments received (₹37,000)." })} className="w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-sm">🔔</button>
+                    </div>
+                    <button onClick={() => setScreen("history")} className="mt-3 w-full bg-white rounded-full px-4 py-2.5 shadow-sm border border-[#E6E9EF] text-left text-[13px] text-[#777E87]">
+                      🔍 Search for Contacts to pay or statement history
+                    </button>
+                  </header>
+
+                  <main className="px-4 space-y-3.5">
+                    <div className="grid grid-cols-4 gap-2 pt-1 text-center">
+                      {[
+                        { label: "Scan QR", icon: "📷", fn: () => setDrawerOpen(true) },
+                        { label: "Pay Anyone", icon: "💸", fn: () => setDemoInfo({ title: "Pay Anyone (Demo)", desc: "Live UPI payment is disabled in this personal statement viewer." }) },
+                        { label: "To Bank & Self A/c", icon: "🏦", fn: () => setDemoInfo({ title: "Self Transfers", desc: "2 self-transfers recorded: ₹50 (21 Nov) & ₹40 (06 Nov)." }) },
+                        { label: "Balance & History", icon: "📄", fn: () => setScreen("history") }
+                      ].map((q) => (
+                        <button key={q.label} onClick={q.fn} className="flex flex-col items-center">
+                          <div className="w-[52px] h-[52px] rounded-2xl bg-[#0754AD] text-white flex items-center justify-center text-xl shadow">{q.icon}</div>
+                          <span className="mt-1.5 text-[11px] font-semibold leading-tight">{q.label}</span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <section className="bg-white rounded-2xl p-4 shadow-sm">
+                      <div className="flex justify-between items-center mb-3">
+                        <h2 className="font-bold text-[15px]">Recharge & Bills</h2>
+                        <button onClick={() => setDemoInfo({ title: "Recharge & Bills", desc: "External BBPS billers are not connected in offline viewer mode." })} className="text-[12px] font-semibold text-[#0754AD]">View All →</button>
+                      </div>
+                      <div className="grid grid-cols-5 gap-1 text-center">
+                        {["Mobile Recharge", "Credit Card Bill", "Electricity Bill", "FASTag Recharge", "Loan EMI"].map((b) => (
+                          <button key={b} onClick={() => setDemoInfo({ title: b + " (Unavailable)", desc: "Live payment gateway is not attached." })} className="p-1 rounded-xl bg-[#F3F4F7]/60 text-[10.5px] font-medium py-2.5">{b}</button>
+                        ))}
+                      </div>
+                    </section>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button onClick={() => setScreen("history")} className="bg-white rounded-2xl p-4 shadow-sm text-left">
+                        <p className="text-[11px] font-bold text-[#0754AD]">PERSONAL FINANCE</p>
+                        <p className="text-[16px] font-extrabold mt-1">₹90,242.71</p>
+                        <p className="text-[11px] text-[#777E87]">85 Payments Made</p>
+                      </button>
+                      <button onClick={() => setScreen("history")} className="bg-white rounded-2xl p-4 shadow-sm text-left">
+                        <p className="text-[11px] font-bold text-amber-600">GOLD SAVINGS</p>
+                        <p className="text-[16px] font-extrabold mt-1">₹8.94</p>
+                        <p className="text-[11px] text-[#777E87]">Gold Coin Redemption</p>
+                      </button>
+                    </div>
+
+                    <div className="bg-gradient-to-r from-[#092E73] to-[#0754AD] rounded-2xl p-4 text-white flex items-center justify-between">
+                      <div>
+                        <p className="text-[10px] uppercase font-bold text-[#00B8E8]">Verified PDF Statement</p>
+                        <p className="font-bold text-[14.5px] mt-0.5">All 91 Records Loaded</p>
+                        <p className="text-[11px] text-white/80">Tap to open full Passbook History</p>
+                      </div>
+                      <button onClick={() => setScreen("history")} className="bg-[#00B8E8] text-[#092E73] font-bold text-[12px] px-3.5 py-2 rounded-full">View All</button>
+                    </div>
+                  </main>
+
+                  <div className="fixed bottom-0 inset-x-0 z-20 flex justify-center safe-bottom pointer-events-none">
+                    <button onClick={() => setDrawerOpen(true)} className="pointer-events-auto bg-gradient-to-r from-[#092E73] to-[#0754AD] text-white px-7 py-3.5 rounded-full shadow-lg font-bold text-[15px]">Scan QR</button>
+                  </div>
+                </div>
+              )}
+
+              {screen === "history" && (
+                <div className="pb-12">
+                  <header className="safe-top px-4 pb-2 sticky top-0 z-20 bg-[#F3F4F7]">
+                    <div className="flex items-center justify-between">
+                      <button onClick={() => setScreen("home")} className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-lg">←</button>
+                      <button onClick={exportCSV} className="bg-white rounded-full px-3 py-1.5 shadow-sm text-[12px] font-bold text-[#0754AD]">⬇ Export CSV</button>
+                    </div>
+                    <h1 className="text-[23px] font-extrabold mt-1">Balance & History</h1>
+                  </header>
+
+                  <main className="px-4 space-y-3.5 mt-2">
+                    <div className="flex gap-2.5 overflow-x-auto no-scrollbar">
+                      {[
+                        { key: "fed", name: "Federal Bank – 87", sub: "Paid: ₹86,221.77 (72)" },
+                        { key: "sbi", name: "SBI Bank – 04", sub: "Paid: ₹4,012 (12)" },
+                        { key: "lite", name: "UPI Lite", sub: "Informational only" }
+                      ].map((a) => (
+                        <div key={a.key} className="bg-white rounded-2xl p-3.5 shadow-sm min-w-[155px] flex-1">
+                          <p className="font-bold text-[13px]">{a.name}</p>
+                          <p className="text-[11px] text-[#777E87] mt-0.5">{a.sub}</p>
+                          <button onClick={() => setBalCheck({ ...balCheck, [a.key]: !balCheck[a.key] })} className="mt-2.5 w-full py-1.5 rounded-full bg-[#F3F4F7] text-[#0754AD] text-[11px] font-bold">
+                            {balCheck[a.key] ? "Not available in statement" : "Check Balance"}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="bg-white rounded-2xl p-3.5 shadow-sm"><p className="font-bold text-[13px]">Gold Balance</p><p className="text-[11px] text-[#777E87] mt-0.5">Not available in statement</p></div>
+                      <div className="bg-white rounded-2xl p-3.5 shadow-sm"><p className="font-bold text-[13px]">Gold Coins</p><p className="text-[11px] text-[#777E87] mt-0.5">Not available in statement</p></div>
+                    </div>
+
+                    <div className="bg-white rounded-2xl p-3.5 shadow-sm">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div><p className="text-[11px] text-[#777E87]">Total Money Paid (85)</p><p className="text-[15px] font-extrabold">₹{fmt(SUMMARY.totalPaid)}</p></div>
+                        <div className="border-l border-[#E6E9EF] pl-3"><p className="text-[11px] text-[#777E87]">Money Received (4)</p><p className="text-[15px] font-extrabold text-[#119B50]">+ ₹{fmt(SUMMARY.totalReceived)}</p></div>
+                      </div>
+                      <p className="text-[10.5px] text-[#777E87] mt-2 bg-[#F3F4F7] p-2 rounded-lg">Self transfers (₹50 & ₹40) are excluded from paid/received totals.</p>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, UPI ID, Ref No, amount..." className="flex-1 bg-white rounded-full px-4 py-2 text-[13px] border border-[#E6E9EF] focus:outline-none" />
+                      <button onClick={() => setShowFilterBox(!showFilterBox)} className="px-4 py-2 rounded-full bg-[#0754AD] text-white text-[12px] font-bold">Filter</button>
+                    </div>
+
+                    {showFilterBox && (
+                      <div className="bg-white rounded-2xl p-3.5 shadow-sm space-y-2.5 text-[12px]">
+                        <div className="flex flex-wrap gap-1.5">
+                          {[{ id: "all", label: "All (91)" }, { id: "debit", label: "Paid (85)" }, { id: "credit", label: "Received (4)" }, { id: "self", label: "Self (2)" }].map((f) => (
+                            <button key={f.id} onClick={() => setTypeFilter(f.id)} className={`px-3 py-1 rounded-full font-semibold ${typeFilter === f.id ? "bg-[#0754AD] text-white" : "bg-[#F3F4F7]"}`}>{f.label}</button>
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {["All", "Federal Bank - 87", "State Bank Of India - 04", "Gold Coins"].map((a) => (
+                            <button key={a} onClick={() => setAccFilter(a)} className={`px-2.5 py-1 rounded-full font-semibold ${accFilter === a ? "bg-[#092E73] text-white" : "bg-[#F3F4F7]"}`}>{a}</button>
+                          ))}
+                        </div>
+                        <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} className="w-full bg-[#F3F4F7] rounded-xl p-2 font-semibold">
+                          {tags.map((tg) => (<option key={tg} value={tg}>{tg === "All" ? "All Categories" : "# " + tg}</option>))}
+                        </select>
+                        <button onClick={() => { setQuery(""); setTypeFilter("all"); setAccFilter("All"); setTagFilter("All"); }} className="text-[#0754AD] font-bold underline">Reset All Filters</button>
+                      </div>
+                    )}
+
+                    {grouped.map((g) => (
+                      <div key={g.month} className="bg-white rounded-2xl shadow-sm overflow-hidden">
+                        <div className="px-4 py-3 bg-[#F9FAFC] border-b border-[#E6E9EF] flex justify-between items-center">
+                          <span className="font-bold text-[14.5px]">{g.month}</span>
+                          <span className="font-extrabold text-[13px]">Spent: ₹{fmt(Number(g.spent.toFixed(2)))}</span>
+                        </div>
+                        <div className="divide-y divide-[#E6E9EF]">
+                          {g.items.map((t) => (
+                            <button key={t.id} onClick={() => { setSelectedTxn(t); setScreen("details"); }} className="w-full px-4 py-3.5 flex justify-between items-start gap-3 text-left active:bg-[#F3F4F7]">
+                              <div className="min-w-0 flex-1">
+                                <p className="font-semibold text-[13.5px] leading-snug">{t.title}</p>
+                                <p className="text-[11px] text-[#777E87] mt-0.5">{t.date}, {t.time}</p>
+                                <span className="mt-1 inline-block px-2 py-0.5 rounded bg-[#F3F4F7] text-[10.5px] font-medium"># {t.tag}</span>
+                              </div>
+                              <div className="text-right shrink-0">
+                                <p className={`font-extrabold text-[14px] ${t.type === "credit" ? "text-[#119B50]" : "text-[#25282D]"}`}>{t.type === "credit" ? "+ " : t.type === "self" ? "" : "- "}₹{fmt(t.amount)}</p>
+                                <p className="text-[10.5px] text-[#777E87] mt-1">{t.acc}</p>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </main>
+                </div>
+              )}
+
+              {screen === "details" && selectedTxn && (
+                <div className="pb-12">
+                  <header className="safe-top px-4 pb-3 sticky top-0 z-20 bg-[#F3F4F7] flex items-center justify-between">
+                    <button onClick={() => setScreen("history")} className="font-bold text-lg">← Back</button>
+                    <span className="font-bold text-[15px]">Statement Record</span>
+                    <button onClick={() => copyStr(`${selectedTxn.title} | ₹${fmt(selectedTxn.amount)} | Ref: ${selectedTxn.ref} (Personal Statement Record)`, "Record")} className="text-[#0754AD] font-bold text-[13px]">Share</button>
+                  </header>
+                  <main className="px-4 space-y-3.5">
+                    <div className="bg-white rounded-3xl p-5 shadow-sm space-y-4">
+                      <div>
+                        <span className="text-[11px] font-bold bg-[#0754AD]/10 text-[#0754AD] px-2.5 py-1 rounded-full">Personal Statement Record • Page {selectedTxn.page}</span>
+                        <p className={`text-[30px] font-extrabold mt-2 ${selectedTxn.type === "credit" ? "text-[#119B50]" : ""}`}>{selectedTxn.type === "credit" ? "+ " : ""}₹{fmt(selectedTxn.amount)}</p>
+                        <p className="text-[12px] text-[#777E87] mt-1">{selectedTxn.date} at {selectedTxn.time}</p>
+                      </div>
+                      <hr className="border-[#E6E9EF]" />
+                      <div>
+                        <p className="text-[11px] text-[#777E87]">{selectedTxn.type === "credit" ? "From" : "To"}</p>
+                        <p className="font-bold text-[16px]">{selectedTxn.party}</p>
+                        <p className="text-[12.5px] text-[#777E87]">{selectedTxn.title}</p>
+                        <div className="mt-2 bg-[#F3F4F7] p-2.5 rounded-xl flex justify-between items-center">
+                          <span className="text-[12px] font-semibold truncate">{selectedTxn.upi}</span>
+                          <button onClick={() => copyStr(selectedTxn.upi, "UPI ID")} className="text-[#0754AD] font-bold text-[12px] ml-2">Copy</button>
+                        </div>
+                      </div>
+                      <hr className="border-[#E6E9EF]" />
+                      <div className="space-y-2 text-[12.5px]">
+                        <div className="flex justify-between"><span className="text-[#777E87]">Account Used</span><span className="font-bold">{selectedTxn.acc}</span></div>
+                        <div className="flex justify-between"><span className="text-[#777E87]">UPI Ref No</span><button onClick={() => copyStr(selectedTxn.ref, "UPI Ref No")} className="font-mono font-bold text-[#0754AD]">{selectedTxn.ref} (Copy)</button></div>
+                        <div className="flex justify-between"><span className="text-[#777E87]">Order ID</span><span className="font-semibold">{selectedTxn.orderId || "Not available in statement"}</span></div>
+                        <div className="flex justify-between gap-2"><span className="text-[#777E87]">Note</span><span className="font-medium text-right">{selectedTxn.note || "Not available in statement"}</span></div>
+                      </div>
+                    </div>
+                  </main>
+                </div>
+              )}
+
+              {drawerOpen && (
+                <>
+                  <div onClick={() => setDrawerOpen(false)} className="fixed inset-0 z-40 bg-black/45" />
+                  <aside className="fixed top-0 bottom-0 left-0 z-50 w-[88%] max-w-[380px] bg-[#F3F4F7] shadow-2xl flex flex-col">
+                    <div className="safe-top px-4 pb-3 flex items-center justify-between border-b border-[#E6E9EF]">
+                      <button onClick={() => setDrawerOpen(false)} className="font-bold text-lg">←</button>
+                      <span className="font-extrabold text-[18px] text-[#092E73]">My<span className="text-[#00B8E8]">Wallet</span></span>
+                      <div className="w-6" />
+                    </div>
+                    <div className="p-4 space-y-3.5 overflow-y-auto">
+                      <div className="bg-white rounded-2xl p-3.5 shadow-sm flex items-center gap-3">
+                        <div className="w-12 h-12 rounded-full bg-[#092E73] text-white font-bold flex items-center justify-center overflow-hidden">
+                          <img src="./profile-tiger.jpg" alt="RA" className="w-full h-full object-cover" onError={(e) => e.target.style.display = "none"} />
+                        </div>
+                        <div>
+                          <p className="font-bold text-[15px]">{SUMMARY.holder}</p>
+                          <button onClick={() => copyStr(SUMMARY.upiId, "UPI ID")} className="text-[12.5px] text-[#0754AD] font-semibold">UPI ID: {SUMMARY.upiId} (Copy)</button>
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-3xl p-4 shadow-sm">
+                        <div className="rounded-2xl p-1.5 bg-gradient-to-b from-[#00B8E8] to-[#092E73]">
+                          <div className="bg-white rounded-xl p-4 flex flex-col items-center"><img src="./my-qr.png" alt="My QR" className="w-56 h-56 object-contain" /></div>
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-2xl p-3.5 shadow-sm flex justify-between items-center text-[13px]">
+                        <span className="font-semibold">State Bank of India – 4504</span>
+                        <button onClick={() => setDemoInfo({ title: "Change Bank", desc: "Read-only personal statement viewer." })} className="text-[#0754AD] font-bold">Change Bank</button>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button onClick={() => copyStr("UPI ID: raju6456@ptaxis", "QR Details")} className="bg-white rounded-full py-2.5 font-bold text-[13px] shadow-sm">Share QR</button>
+                        <a href="./my-qr.png" download="Raju-Adhikary-QR.png" className="bg-white rounded-full py-2.5 font-bold text-[13px] shadow-sm text-center">Download</a>
+                      </div>
+                    </div>
+                  </aside>
+                </>
+              )}
+
+              {demoInfo && (
+                <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+                  <div className="bg-white rounded-3xl p-5 max-w-[340px] w-full shadow-xl">
+                    <h3 className="font-bold text-[16px]">{demoInfo.title}</h3>
+                    <p className="text-[13px] text-[#777E87] mt-1.5">{demoInfo.desc}</p>
+                    <button onClick={() => setDemoInfo(null)} className="mt-4 w-full py-2.5 rounded-full bg-[#0754AD] text-white font-bold text-[13px]">OK</button>
+                  </div>
+                </div>
+              )}
+
+              {toast && <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#25282D] text-white text-[12px] px-4 py-2 rounded-full shadow-lg">{toast}</div>}
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
